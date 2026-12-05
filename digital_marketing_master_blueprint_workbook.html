@@ -1,0 +1,1923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Marketing Master Blueprint & Workbook (18-Part Edition)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -10px rgba(15, 23, 42, 0.08)',
+            'glow': '0 0 25px rgba(99, 102, 241, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbars and smooth transitions */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.7);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+    }
+
+    .mesh-banner {
+      background: radial-gradient(circle at 12% 20%, rgba(236, 72, 153, 0.22), transparent 35%),
+                  radial-gradient(circle at 85% 25%, rgba(59, 130, 246, 0.25), transparent 40%),
+                  radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.2), transparent 45%);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-indigo-500 selection:text-white">
+  <!-- App Root Container -->
+  <div id="app" class="min-h-screen flex flex-col"></div>
+
+  <!-- Toast Notification Banner (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * DIGITAL MARKETING MASTER BLUEPRINT & WORKBOOK (18-CHAPTER EDITION)
+     * Studybook + Workbook + Interview Preparation Edition
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = 'dm_master_workbook_v2_studybook';
+
+    // 18 Comprehensive Chapters ("Pages") structured from Scratch to Workbook Execution,
+    // enriched with studybook deep-dives, concrete examples, and interview Q&A prep.
+    const CHAPTERS = [
+      {
+        id: 1,
+        pageLabel: 'Page 01',
+        title: 'Executive Blueprint & Scratch Roadmap',
+        subtitle: 'How to go from zero audience & zero ad budget to a repeatable revenue engine',
+        badge: 'Start Here',
+        gradient: 'from-indigo-600 via-purple-600 to-pink-500',
+        accentText: 'text-indigo-600 dark:text-indigo-400',
+        accentBg: 'bg-indigo-50 dark:bg-indigo-950/50',
+        accentBorder: 'border-indigo-200 dark:border-indigo-800/60',
+        overview: [
+          'Digital marketing fails when teams chase tactics (reels, ads, SEO) before fixing positioning, offer-market fit, and unit economics. Starting from scratch requires a disciplined sequence: Clarify Who You Serve -> Craft an Irresistible Offer -> Build a Owned Asset Hub -> Layer High-Intent Traffic -> Measure & Compound.',
+          'Think of this 18-page workbook as an operating manual. Each page represents a dedicated module with strategic frameworks, real-world benchmarks, an actionable checklist you can check off live, and workbook inputs that save automatically in your browser.'
+        ],
+        studyNotes: {
+          concept: 'Full-Funnel Growth Architecture (TOFU -> MOFU -> BOFU -> Retention)',
+          explanation: 'Top-of-Funnel (TOFU) attracts curious eyeballs via search, social, or video. Middle-of-Funnel (MOFU) builds trust via guides, case studies, comparisons, and email nurture. Bottom-of-Funnel (BOFU) converts high-intent buyers via clear offers, landing pages, demos, or checkout flows. Retention turns one-time buyers into repeat customers and advocates.',
+          example: 'Suppose you launch an accounting SaaS for freelancers. Instead of running broad ads immediately, you publish a free "Freelance Tax Deduction Checklist" (MOFU capture), run high-intent search ads for "self-employed bookkeeping software" (BOFU), and send a 5-day onboarding email series showing how to save time before tax season.'
+        },
+        interviewPrep: [
+          {
+            q: 'If a brand comes to you from scratch with a small budget, what is your step-by-step plan?',
+            a: 'Start by auditing the target audience, pain points, and offer clarity so budget is not wasted on poor positioning. Next, set up clean tracking (analytics + UTMs + conversion events) and a focused landing page/offer. Then test 1–2 high-leverage acquisition channels matched to buyer intent, measure cost per qualified lead/order and unit economics weekly, and double down only on what converts profitably.'
+          },
+          {
+            q: 'What is the difference between vanity metrics and actionable business metrics?',
+            a: 'Vanity metrics like raw impressions, views, or likes show surface reach without guaranteeing revenue. Actionable metrics tie directly to pipeline and profit—such as qualified leads, landing page conversion rate, CAC, payback period, LTV, and net revenue.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Phase 1 (Pages 1–4)', desc: 'Market Research, Positioning, Offer & Brand Hub' },
+          { label: 'Phase 2 (Pages 5–10)', desc: 'Organic Search, Content Engine, Social & Paid Acquisition' },
+          { label: 'Phase 3 (Pages 11–14)', desc: 'CRO, Email/Lifecycle, Analytics & Attribution' },
+          { label: 'Phase 4 (Pages 15–18)', desc: 'Scaling, AI Workflows, Unit Economics & Workbook Lab' }
+        ],
+        checklist: [
+          { id: 'c1-1', text: 'Define your primary business model (B2B SaaS, E-commerce/D2C, Local Service, Creator/Info, Agency).', tag: 'Foundation' },
+          { id: 'c1-2', text: 'Set a realistic 90-day primary milestone (e.g., first 25 paying customers or $5k MRR).', tag: 'Planning' },
+          { id: 'c1-3', text: 'Establish weekly time/budget blocks: minimum 6–10 hrs/week for execution & review.', tag: 'Discipline' },
+          { id: 'c1-4', text: 'Create a single Source-of-Truth folder/doc for brand assets, hooks, KPIs, and experiments.', tag: 'Ops' }
+        ],
+        workbookPrompt: {
+          title: 'Page 1 Workbook: My 90-Day Scratch North Star',
+          fields: [
+            { key: 'northStarGoal', label: 'Primary 90-Day Revenue / Lead Goal', placeholder: 'e.g., 100 qualified demo calls or $12,000 in D2C sales' },
+            { key: 'monthlyBudget', label: 'Starting Monthly Marketing Budget ($)', placeholder: 'e.g., $0 organic start or $1,500 test budget' },
+            { key: 'weeklyHours', label: 'Weekly Execution Hours Available', placeholder: 'e.g., 12 hours/week' }
+          ]
+        }
+      },
+      {
+        id: 2,
+        pageLabel: 'Page 02',
+        title: 'Market Research & Buyer Psychology',
+        subtitle: 'Mining voice-of-customer insights, pains, triggers, and buying objections',
+        badge: 'Research',
+        gradient: 'from-blue-600 via-cyan-500 to-teal-400',
+        accentText: 'text-blue-600 dark:text-blue-400',
+        accentBg: 'bg-blue-50 dark:bg-blue-950/50',
+        accentBorder: 'border-blue-200 dark:border-blue-800/60',
+        overview: [
+          'Great copy and targeting sound like your customer talking to a trusted friend. Instead of guessing demographics like "ages 25–45," map the exact trigger event that makes someone search for a solution today, the emotional cost of inaction, and the top 5 reasons they hesitate to buy.',
+          'Collect verbatim phrases from Reddit threads, Amazon/G2 1-to-3-star competitor reviews, customer calls, and community forums. Verbatim language fuels ad angles, landing page headlines, and SEO topics.'
+        ],
+        studyNotes: {
+          concept: 'Jobs To Be Done (JTBD) & Voice of Customer (VOC) Mining',
+          explanation: 'Customers do not just buy features; they "hire" a product or service to make progress in a specific situation. Understanding the push of a current problem, the pull of a better outcome, anxieties about switching, and habits holding them back reveals high-converting messaging angles.',
+          example: 'For a project management tool, instead of saying "Kanban boards + Gantt charts," VOC research might show agency owners say: "I spend Sunday nights chasing status updates across Slack and spreadsheets." That exact pain becomes a hook.'
+        },
+        interviewPrep: [
+          {
+            q: 'How do you conduct market and audience research when starting with zero existing customers?',
+            a: 'I analyze competitor 1-to-3 star reviews to spot recurring complaints, read niche forums/Reddit/communities for exact customer phrasing, inspect competitor ad libraries and landing pages for repeated claims, and run short discovery chats or surveys with people matching the target profile.'
+          },
+          {
+            q: 'Why is psychographics and trigger-event research often more useful than basic demographics?',
+            a: 'Two people with the same age and job title can have completely different urgency. A trigger event—like a failed audit, a seasonal spike, or a new role—creates immediate buying intent that demographics alone cannot predict.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Trigger Events', desc: 'What changed recently that created urgency right now?' },
+          { label: 'Jobs To Be Done (JTBD)', desc: 'Functional, emotional, and social progress desired' },
+          { label: 'Objection Matrix', desc: 'Price, trust, time/effort, past failure, status quo' },
+          { label: 'Competitor Gaps', desc: 'Where top competitors overpromise or under-deliver' }
+        ],
+        checklist: [
+          { id: 'c2-1', text: 'Collect at least 25 verbatim customer pain quotes from reviews, forums, or interviews.', tag: 'VOC' },
+          { id: 'c2-2', text: 'Document 1 primary Buyer Persona and 1 secondary influencer/decision-maker.', tag: 'Persona' },
+          { id: 'c2-3', text: 'Audit 3–5 direct and indirect competitors: positioning, pricing, ads, and top content.', tag: 'Competitors' },
+          { id: 'c2-4', text: 'List top 7 buying objections and write a factual counter-proof for each.', tag: 'Conversion' }
+        ],
+        workbookPrompt: {
+          title: 'Page 2 Workbook: Ideal Customer & Core Pain Snapshot',
+          fields: [
+            { key: 'icpSummary', label: 'Ideal Customer Profile (Role / Segment + Trigger Event)', placeholder: 'e.g., Busy clinic owners losing leads due to slow WhatsApp/SMS follow-up' },
+            { key: 'topPainQuote', label: 'Top Verbatim Pain / Frustration', placeholder: 'e.g., "I pay for ads every day and half the inquiries go cold before I reply."' },
+            { key: 'biggestObjection', label: 'Biggest Buying Objection & Proof', placeholder: 'e.g., "Too hard to set up" -> Done-for-you 15-min onboarding + 14-day guarantee' }
+          ]
+        }
+      },
+      {
+        id: 3,
+        pageLabel: 'Page 03',
+        title: 'Positioning & Irresistible Offer Design',
+        subtitle: 'Standing out in crowded feeds with category clarity and high-value offers',
+        badge: 'Strategy',
+        gradient: 'from-violet-600 via-fuchsia-600 to-rose-500',
+        accentText: 'text-violet-600 dark:text-violet-400',
+        accentBg: 'bg-violet-50 dark:bg-violet-950/50',
+        accentBorder: 'border-violet-200 dark:border-violet-800/60',
+        overview: [
+          'If your offer sounds like "high quality, affordable, great customer service," you are forcing prospects to compare on price. An irresistible offer combines a clear outcome, a compressed time-to-value, risk reversal, and high-perceived-value bonuses.',
+          'Positioning answers: For [target audience] who struggle with [core problem], [Brand/Offer] is a [category] that delivers [specific outcome] unlike [alternative] because [unique mechanism].'
+        ],
+        studyNotes: {
+          concept: 'Unique Mechanism & Perceived Value Drivers',
+          explanation: 'Prospects are often skeptical of big promises because they have tried generic solutions before. A Unique Mechanism explains *how* your approach works differently, while clear deliverables, speed/ease of implementation, and risk reversal lower perceived risk.',
+          example: 'Instead of offering "SEO consulting," an agency might offer a "30-Day Technical & High-Intent Search Sprint" with a full site fix list, 4 optimized money-page briefs, and a transparent audit scorecard.'
+        },
+        interviewPrep: [
+          {
+            q: 'What makes a marketing offer strong versus weak?',
+            a: 'A strong offer clearly states the desired outcome, reduces friction or time-to-value, addresses key objections upfront, and provides logical risk reversal. A weak offer is vague, relies on buzzwords like "best quality," or asks for high commitment before building trust.'
+          },
+          {
+            q: 'How do you position a product in a saturated market?',
+            a: 'Narrow the focus to a specific sub-niche or use case, highlight a distinct mechanism or workflow advantage, and contrast clearly against status-quo alternatives rather than competing head-to-head on vague claims.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Unique Mechanism', desc: 'Why your method works when generic advice failed' },
+          { label: 'Value Equation', desc: 'Boost Dream Outcome & Likelihood; cut Time Delay & Effort' },
+          { label: 'Risk Reversal', desc: 'Guarantees, trials, pilot audits, or clear onboarding' },
+          { label: 'Entry vs. Core Offer', desc: 'Low-friction lead/tripwire offer leading to core value' }
+        ],
+        checklist: [
+          { id: 'c3-1', text: 'Write a 1-sentence positioning statement tested for clarity with 3 outsiders.', tag: 'Positioning' },
+          { id: 'c3-2', text: 'Define your Unique Mechanism (proprietary process, template system, or data edge).', tag: 'Differentiation' },
+          { id: 'c3-3', text: 'Package core deliverables + bonuses + clear guarantee/next step.', tag: 'Offer' },
+          { id: 'c3-4', text: 'Create a low-friction entry hook (free audit, calculator, sample kit, or starter pack).', tag: 'Funnel' }
+        ],
+        workbookPrompt: {
+          title: 'Page 3 Workbook: Positioning & Offer Architecture',
+          fields: [
+            { key: 'positioningStatement', label: 'One-Sentence Positioning Statement', placeholder: 'For [audience] struggling with [pain], [Product] helps achieve [outcome] via [mechanism].' },
+            { key: 'coreOffer', label: 'Core Offer & Price / Pricing Model', placeholder: 'e.g., Growth Sprint Package — $990/mo or $49 D2C Starter Bundle' },
+            { key: 'riskReversal', label: 'Risk Reversal / Guarantee / Trial', placeholder: 'e.g., 30-day action guarantee or free custom roadmap call' }
+          ]
+        }
+      },
+      {
+        id: 4,
+        pageLabel: 'Page 04',
+        title: 'Brand Identity & Owned Digital Hub',
+        subtitle: 'Building your website, landing hub, visual system, and trust infrastructure',
+        badge: 'Infrastructure',
+        gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
+        accentText: 'text-emerald-600 dark:text-emerald-400',
+        accentBg: 'bg-emerald-50 dark:bg-emerald-950/50',
+        accentBorder: 'border-emerald-200 dark:border-emerald-800/60',
+        overview: [
+          'Social platforms rent you attention; your owned website, domain, email list, and analytics belong to you. Your website should load fast on mobile, state what you do above the fold in 5 seconds, and guide visitors toward a single clear action.',
+          'Establish consistent typography, color contrast, voice guidelines, legal pages (Privacy Policy, Terms, Refund/Cookie disclosures), and social proof placement.'
+        ],
+        studyNotes: {
+          concept: 'Owned Media vs. Earned & Paid Media',
+          explanation: 'Owned media includes your website, landing pages, blog, and email/SMS subscriber list—assets you control directly. Paid media buys reach (search/social ads, sponsorships), and earned media comes from word-of-mouth, PR, shares, and organic search.',
+          example: 'Driving Instagram Reels viewers to a free resource page where they join your email list converts rented social attention into an owned audience you can reach anytime.'
+        },
+        interviewPrep: [
+          {
+            q: 'What should be present "above the fold" on a high-performing landing page or homepage?',
+            a: 'A clear value-driven headline explaining what the offer does and who it helps, a supporting subheadline, a prominent primary CTA, relevant visual/product context, and an immediate trust cue or proof element.'
+          },
+          {
+            q: 'Why invest in owned channels when social algorithms can give fast organic reach?',
+            a: 'Algorithm reach fluctuates and accounts can face distribution drops or policy shifts. An owned website and subscriber list compound over time, support deeper conversion flows, and give reliable first-party measurement.'
+          }
+        ],
+        keyPillars: [
+          { label: '5-Second Clarity', desc: 'Headline, subheadline, visual proof, and primary CTA above fold' },
+          { label: 'Mobile-First Speed', desc: 'Fast images, clean layout, zero intrusive popups blocking view' },
+          { label: 'Trust Signals', desc: 'Testimonials, case metrics, security/compliance badges, FAQs' },
+          { label: 'Owned Capture', desc: 'Newsletter/lead magnet forms connected to CRM/ESP' }
+        ],
+        checklist: [
+          { id: 'c4-1', text: 'Secure custom domain, SSL (HTTPS), branded email address, and fast hosting.', tag: 'Tech' },
+          { id: 'c4-2', text: 'Lock brand visual kit: 2 brand colors, clean font pairing, logo variants, tone rules.', tag: 'Brand' },
+          { id: 'c4-3', text: 'Ensure homepage & key landing pages pass mobile usability and fast load checks.', tag: 'UX' },
+          { id: 'c4-4', text: 'Publish Privacy Policy, Terms of Service, and clear contact/support channels.', tag: 'Compliance' }
+        ],
+        workbookPrompt: {
+          title: 'Page 4 Workbook: Owned Hub & Brand Kit Specs',
+          fields: [
+            { key: 'domainHub', label: 'Primary Domain & Core Landing URL', placeholder: 'e.g., https://yourbrand.com -> /start' },
+            { key: 'brandVoice', label: 'Brand Voice (3 Adjectives + Tone Rule)', placeholder: 'e.g., Direct, practical, encouraging — zero corporate jargon' },
+            { key: 'primaryCta', label: 'Primary Website Call-To-Action (CTA)', placeholder: 'e.g., "Get Your Free Audit" or "Shop Starter Kit"' }
+          ]
+        }
+      },
+      {
+        id: 5,
+        pageLabel: 'Page 05',
+        title: 'SEO Foundations & Keyword Strategy',
+        subtitle: 'Capturing high-intent search demand through search intent, topic clusters, and technical health',
+        badge: 'Organic Search',
+        gradient: 'from-amber-500 via-orange-500 to-red-500',
+        accentText: 'text-amber-600 dark:text-amber-400',
+        accentBg: 'bg-amber-50 dark:bg-amber-950/50',
+        accentBorder: 'border-amber-200 dark:border-amber-800/60',
+        overview: [
+          'SEO compounds over time by matching real search intent—informational ("how to"), commercial comparison ("best X vs Y"), and transactional ("buy X" / "X agency near me"). Group keywords into topic clusters: one comprehensive pillar page supported by focused long-tail articles that interlink naturally.',
+          'Don’t ignore AI-powered answer engines and featured snippets: structure clear headings, concise direct answers, comparison tables, and authentic first-hand experience.'
+        ],
+        studyNotes: {
+          concept: 'Search Intent, Topic Clusters & E-E-A-T',
+          explanation: 'Search engines rank pages that best satisfy user intent with clear structure, helpful depth, and trustworthy signals (Experience, Expertise, Authoritativeness, Trustworthiness). Topic clusters build topical authority by linking supporting long-tail pages to a central pillar page.',
+          example: 'For "CRM for agencies," a pillar guide covers agency CRM selection while supporting posts answer "how to track client pipeline in CRM," "CRM vs spreadsheets," and "best CRM onboarding checklist."'
+        },
+        interviewPrep: [
+          {
+            q: 'How do you prioritize keywords for a new website with low domain authority?',
+            a: 'I target specific long-tail queries with clear search intent and manageable competition—such as comparison, integration, problem-specific, or niche use-case terms—supported by helpful informational content that internally links to core commercial pages.'
+          },
+          {
+            q: 'What are the four main types of search intent, and why do they matter?',
+            a: 'Informational (learning/how-to), Navigational (looking for a specific brand/page), Commercial Investigation (comparing options/reviews), and Transactional (ready to buy/sign up). Matching page format and CTA to intent prevents high bounce rates and low conversions.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Search Intent Mapping', desc: 'Align page format with what searchers actually want' },
+          { label: 'Topic Clusters', desc: 'Pillar page + supporting articles + strategic internal links' },
+          { label: 'On-Page SEO', desc: 'Title tags, meta descriptions, H1–H3 hierarchy, descriptive alt text' },
+          { label: 'Technical Hygiene', desc: 'Indexability, XML sitemap, canonicals, internal link depth' }
+        ],
+        checklist: [
+          { id: 'c5-1', text: 'Build a starter list of 30–50 keywords split by informational, comparison, and buyer intent.', tag: 'Keywords' },
+          { id: 'c5-2', text: 'Set up Google Search Console and Bing Webmaster Tools; submit XML sitemap.', tag: 'Indexing' },
+          { id: 'c5-3', text: 'Optimize title tags, URLs, H1s, and internal links on your top 5 money/core pages.', tag: 'On-Page' },
+          { id: 'c5-4', text: 'Publish 1 helpful search-targeted asset per week with real examples/data.', tag: 'Publishing' }
+        ],
+        workbookPrompt: {
+          title: 'Page 5 Workbook: Priority SEO Clusters & Target Queries',
+          fields: [
+            { key: 'pillarTopic1', label: 'Pillar Topic #1 & 3 Sub-Keywords', placeholder: 'e.g., Email Automation -> abandoned cart flow, welcome series ideas, winback email' },
+            { key: 'buyerKeyword', label: 'High-Intent Buyer / Commercial Keyword', placeholder: 'e.g., best CRM for small real estate teams' },
+            { key: 'seoCadence', label: 'Monthly SEO Content & Link/PR Target', placeholder: 'e.g., 4 new articles + 2 internal link sprints + 2 digital PR pitches/mo' }
+          ]
+        }
+      },
+      {
+        id: 6,
+        pageLabel: 'Page 06',
+        title: 'Content Marketing & Editorial Engine',
+        subtitle: 'Turning one core idea into multi-format assets that educate, build authority, and convert',
+        badge: 'Content',
+        gradient: 'from-pink-600 via-rose-500 to-orange-400',
+        accentText: 'text-pink-600 dark:text-pink-400',
+        accentBg: 'bg-pink-50 dark:bg-pink-950/50',
+        accentBorder: 'border-pink-200 dark:border-pink-800/60',
+        overview: [
+          'Publishing random content without a distribution plan burns energy. Build a repeatable "Create Once, Distribute Smartly" workflow: anchor each week around 1 high-value core piece (guide, case study, teardown, or video) and repurpose key angles into short-form posts, carousels, and newsletter editions.',
+          'Balance educational content (how-to, frameworks), proof content (case studies, before/afters), and POV content (industry myths, contrarian lessons).'
+        ],
+        studyNotes: {
+          concept: 'Hub-and-Spoke Repurposing & Content-to-Pipeline Mapping',
+          explanation: 'Good content marketing connects educational value directly to the problem your product solves without feeling like a sales brochure. Every piece should have a clear job: attract attention, build credibility, overcome an objection, or invite the next step.',
+          example: 'One detailed customer teardown becomes a blog post, a 5-slide carousel, three short talking-head clips, a weekly newsletter story, and a sales enablement one-pager.'
+        },
+        interviewPrep: [
+          {
+            q: 'How do you measure content marketing success beyond traffic and pageviews?',
+            a: 'I track assisted conversions, newsletter/lead signups from content CTAs, organic pipeline or revenue influenced, engagement quality (scroll/read/watch depth), and ranking growth on commercial/problem-aware topics.'
+          },
+          {
+            q: 'How do you avoid content burnout in a small team?',
+            a: 'Use a "create once, distribute many" workflow anchored around 3–4 core pillars, batch production in dedicated blocks, reuse proven frameworks, and repurpose top-performing posts instead of starting from scratch every day.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Content Pillars (3–4)', desc: 'Consistent themes tied to your product & audience problems' },
+          { label: 'Repurposing Loop', desc: '1 core asset -> short clips, carousels, threads, email, blog' },
+          { label: 'Proof & Storytelling', desc: 'Real numbers, behind-the-scenes lessons, customer wins' },
+          { label: 'Distribution First', desc: 'Spend equal energy sharing & engaging as creating' }
+        ],
+        checklist: [
+          { id: 'c6-1', text: 'Lock 3–4 recurring content pillars so every post serves a clear strategic role.', tag: 'Pillars' },
+          { id: 'c6-2', text: 'Create a simple content calendar covering 2–4 weeks ahead with clear CTAs.', tag: 'Calendar' },
+          { id: 'c6-3', text: 'Build a repurposing checklist to turn each long asset into 4+ micro-assets.', tag: 'Repurpose' },
+          { id: 'c6-4', text: 'Include a relevant soft or direct CTA in every piece (newsletter, guide, or offer).', tag: 'Conversion' }
+        ],
+        workbookPrompt: {
+          title: 'Page 6 Workbook: Content Pillars & Repurposing Loop',
+          fields: [
+            { key: 'contentPillars', label: 'My 3–4 Content Pillars', placeholder: 'e.g., 1) Tactical Playbooks 2) Case Studies 3) Mistake Teardowns 4) Industry Trends' },
+            { key: 'anchorFormat', label: 'Weekly Anchor Format', placeholder: 'e.g., 1,200-word deep dive + walkthrough loom/video every Tuesday' },
+            { key: 'repurposePlan', label: 'Repurposing & Distribution Routine', placeholder: 'e.g., Split into 3 short videos, 1 carousel, 1 email issue, and 5 community comments' }
+          ]
+        }
+      },
+      {
+        id: 7,
+        pageLabel: 'Page 07',
+        title: 'Organic Social Media & Short-Form Video',
+        subtitle: 'Hooks, retention engineering, community building, and platform-native execution',
+        badge: 'Social & Video',
+        gradient: 'from-fuchsia-600 via-purple-600 to-indigo-600',
+        accentText: 'text-fuchsia-600 dark:text-fuchsia-400',
+        accentBg: 'bg-fuchsia-50 dark:bg-fuchsia-950/50',
+        accentBorder: 'border-fuchsia-200 dark:border-fuchsia-800/60',
+        overview: [
+          'On short-form video (Reels, TikTok, Shorts) and social feeds (LinkedIn, X, Instagram), the first 1.5–3 seconds earn the right to keep talking. Lead with curiosity, a bold visual/result, or a sharp problem statement—never a slow throat-clearing intro.',
+          'Growth accelerates when you pair native format pacing with genuine outbound engagement: leaving thoughtful comments on target accounts and replying to comments with follow-up posts/DMs.'
+        ],
+        studyNotes: {
+          concept: 'Hook -> Retention -> Payoff -> CTA Structure',
+          explanation: 'Algorithms reward content that holds attention and sparks shares, saves, or meaningful replies. A strong hook sets a clear expectation; retention beats keep pacing tight; the payoff delivers the promised insight; and a natural CTA guides viewers to the next step.',
+          example: 'Opening a 45-second Reel with "3 landing page mistakes quietly killing your ad ROAS—#2 costs most brands thousands" immediately frames stakes and curiosity.'
+        },
+        interviewPrep: [
+          {
+            q: 'What metrics do you look at to diagnose why a short-form video or social post underperformed?',
+            a: 'For video, I check the 3-second hook/view rate to see if the opening grabbed attention, average watch time / completion rate for pacing and retention, and shares/saves/comments per reach to judge value and resonance.'
+          },
+          {
+            q: 'How do you balance organic social reach with lead or sales conversion?',
+            a: 'Keep most posts focused on high-value native teaching or storytelling so reach stays healthy, weave in occasional proof/offer posts, and use low-friction CTAs like comment keywords, profile links, or DM resources.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Hook Engineering', desc: 'Visual hook + verbal/text hook in the first 3 seconds' },
+          { label: 'Pacing & Retention', desc: 'Cut dead air, pattern interrupts, clear payoffs, zero fluff' },
+          { label: 'Platform Fit', desc: 'Adapt formatting to each network rather than cross-posting blindly' },
+          { label: 'Community Loops', desc: 'Comments, shares, saves, and keyword DM triggers' }
+        ],
+        checklist: [
+          { id: 'c7-1', text: 'Pick 1–2 primary social channels to master first before expanding everywhere.', tag: 'Focus' },
+          { id: 'c7-2', text: 'Write 15+ proven hook templates tailored to your niche and test 2–3 per week.', tag: 'Hooks' },
+          { id: 'c7-3', text: 'Ensure captions, on-screen text, and mobile framing are crisp and readable.', tag: 'Production' },
+          { id: 'c7-4', text: 'Spend 15–20 minutes daily engaging meaningfully with peers and ideal buyers.', tag: 'Growth' }
+        ],
+        workbookPrompt: {
+          title: 'Page 7 Workbook: Primary Social Channels & Hook Bank',
+          fields: [
+            { key: 'primarySocials', label: 'Primary Social Channels & Posting Cadence', placeholder: 'e.g., LinkedIn (4x/wk) + Instagram Reels (4x/wk)' },
+            { key: 'hookFormula1', label: 'Go-To Hook Formula #1 (Curiosity / Contrarian)', placeholder: 'e.g., "Most [audience] waste [X] doing [common habit]. Do this instead:"' },
+            { key: 'hookFormula2', label: 'Go-To Hook Formula #2 (Proof / Case Breakdown)', placeholder: 'e.g., "How we went from [X] to [Y] in [timeframe] without [pain]:"' }
+          ]
+        }
+      },
+      {
+        id: 8,
+        pageLabel: 'Page 08',
+        title: 'Paid Search (Google / Bing Ads)',
+        subtitle: 'Capturing high-intent bottom-of-funnel demand with tight match types and landing alignment',
+        badge: 'Paid Search',
+        gradient: 'from-sky-600 via-blue-600 to-indigo-600',
+        accentText: 'text-sky-600 dark:text-sky-400',
+        accentBg: 'bg-sky-50 dark:bg-sky-950/50',
+        accentBorder: 'border-sky-200 dark:border-sky-800/60',
+        overview: [
+          'Paid search meets people actively looking for a solution right now. Success comes from tight alignment between keyword intent, ad copy, negative keywords, and dedicated landing page message match—not sending search traffic to a generic homepage.',
+          'Start focused: high-intent commercial/transactional terms, strong negative keyword hygiene to block wasted clicks, conversion tracking verified before spending, and disciplined budget caps.'
+        ],
+        studyNotes: {
+          concept: 'Intent Segmentation, Negative Keywords & Quality/Ad Relevance',
+          explanation: 'In search ads, you respond to active queries rather than interrupting a feed. Separating brand from non-brand keywords, adding negative keywords to filter out non-buyers, and matching ad headlines directly to the user’s query keep CPA efficient.',
+          example: 'If you sell paid marketing software, adding negative keywords like "free," "internship," "course," and "login" prevents budget drain from people who are not buying.'
+        },
+        interviewPrep: [
+          {
+            q: 'Why is a negative keyword list critical when launching a Google Ads campaign?',
+            a: 'Broad and phrase match types can trigger ads for tangentially related queries that have low buying intent. Negative keywords block irrelevant searches early, protecting budget and improving lead quality and CPA.'
+          },
+          {
+            q: 'What do you check first if a search campaign gets clicks and good CTR but very few conversions?',
+            a: 'I audit the search terms report for intent mismatch, check landing page message match, speed, mobile UX, and form/checkout friction, and verify conversion tracking tags are firing properly.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Intent Segmentation', desc: 'Separate brand, high-intent non-brand, and competitor/category terms' },
+          { label: 'Negative Keywords', desc: 'Block free seekers, DIYers, job hunters, and irrelevant queries' },
+          { label: 'Ad & Landing Match', desc: 'Mirror search query promise directly in headline & CTA' },
+          { label: 'Conversion Integrity', desc: 'Track real leads/purchases—not vanity pageviews or bounces' }
+        ],
+        checklist: [
+          { id: 'c8-1', text: 'Verify conversion actions (form submit, purchase, call, booking) fire accurately.', tag: 'Tracking' },
+          { id: 'c8-2', text: 'Build a starter negative keyword list before launching campaigns.', tag: 'Waste Control' },
+          { id: 'c8-3', text: 'Create dedicated landing pages matching ad groups with clear proof and CTA.', tag: 'Landing Page' },
+          { id: 'c8-4', text: 'Review search terms weekly to prune irrelevant spend and promote winners.', tag: 'Optimization' }
+        ],
+        workbookPrompt: {
+          title: 'Page 8 Workbook: Paid Search Campaign Plan',
+          fields: [
+            { key: 'searchKeywords', label: 'Core High-Intent Search Themes', placeholder: 'e.g., "emergency plumber near me", "b2b payroll software pricing"' },
+            { key: 'negativeList', label: 'Initial Negative Keywords to Exclude', placeholder: 'e.g., free, jobs, salary, template, diy, reddit' },
+            { key: 'targetCpa', label: 'Target Cost Per Acquisition / Lead ($)', placeholder: 'e.g., Max $35 per qualified lead or 3.5x ROAS' }
+          ]
+        }
+      },
+      {
+        id: 9,
+        pageLabel: 'Page 09',
+        title: 'Paid Social (Meta, LinkedIn, TikTok, YouTube)',
+        subtitle: 'Creative-led scaling, testing sprints, retargeting, and post-click conversion systems',
+        badge: 'Paid Social',
+        gradient: 'from-rose-600 via-pink-600 to-purple-600',
+        accentText: 'text-rose-600 dark:text-rose-400',
+        accentBg: 'bg-rose-50 dark:bg-rose-950/50',
+        accentBorder: 'border-rose-200 dark:border-rose-800/60',
+        overview: [
+          'In modern paid social, creative IS targeting. Algorithms read engagement, watch time, and conversion signals from your ad creative and landing behavior to find buyers. Instead of micro-tweaking dozens of overlapping audiences, test distinct creative angles, hooks, formats, and offers systematically.',
+          'Pair prospecting ads with smart retargeting for high-intent visitors, cart/checkout abandoners, or video viewers who didn’t convert yet.'
+        ],
+        studyNotes: {
+          concept: 'Creative Testing, Frequency Fatigue & Prospecting vs. Retargeting',
+          explanation: 'Paid social ads experience creative fatigue as frequency rises and audiences see the same hook repeatedly. Structured testing introduces new angles/hooks/formats consistently, while retargeting addresses objections and reminds warm prospects to complete action.',
+          example: 'Running 4 distinct creative angles (founder demo, customer review, pain breakdown, comparison) in a testing structure lets conversion data pick winners rather than guessing.'
+        },
+        interviewPrep: [
+          {
+            q: 'What does "creative is the new targeting" mean in paid social?',
+            a: 'Modern ad delivery relies heavily on conversion signals and engagement patterns rather than narrow manual targeting alone. Distinct hooks, visuals, and messages attract the right buyers and give the algorithm clearer signals on who converts.'
+          },
+          {
+            q: 'How do you spot and fix ad creative fatigue?',
+            a: 'Rising frequency paired with falling CTR, higher CPM/CPA, and lower hook retention signals fatigue. I rotate in fresh hooks, angles, or formats while keeping proven winning structures intact.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Creative Testing Sprints', desc: 'Test fresh angles/hooks weekly; kill clear losers early' },
+          { label: 'Angle Diversity', desc: 'Pain/agitation, social proof, demo/product-in-action, comparison' },
+          { label: 'Signal & Pixel Health', desc: 'Install pixel + server-side/CAPI events where applicable' },
+          { label: 'Retargeting Layer', desc: 'Address objections & remind warm visitors with proof/offers' }
+        ],
+        checklist: [
+          { id: 'c9-1', text: 'Install ad pixels and verify primary conversion events + attribution window.', tag: 'Tracking' },
+          { id: 'c9-2', text: 'Prepare at least 3–5 distinct creative concepts (varied hooks/visuals) for testing.', tag: 'Creative' },
+          { id: 'c9-3', text: 'Set clear kill/scale rules (e.g., pause ads with poor CTR/thumbstop after X spend).', tag: 'Rules' },
+          { id: 'c9-4', text: 'Set up retargeting sequence for warm prospects and non-converters.', tag: 'Retargeting' }
+        ],
+        workbookPrompt: {
+          title: 'Page 9 Workbook: Paid Social Testing & Retargeting Blueprint',
+          fields: [
+            { key: 'paidSocialPlatform', label: 'Primary Paid Social Platform & Daily Test Cap', placeholder: 'e.g., Meta Ads — $40/day testing + $15/day retargeting' },
+            { key: 'creativeAngles', label: '3 Creative Angles to Test First', placeholder: 'e.g., 1) Founder/Creator story 2) Split-screen before/after 3) 3-bullet mistake list' },
+            { key: 'retargetAngle', label: 'Retargeting Message for Warm Visitors', placeholder: 'e.g., Case study + FAQ answering top objection + fast checkout/booking link' }
+          ]
+        }
+      },
+      {
+        id: 10,
+        pageLabel: 'Page 10',
+        title: 'Landing Pages & Conversion Rate Optimization (CRO)',
+        subtitle: 'Turning existing traffic into leads and sales without buying more clicks',
+        badge: 'CRO',
+        gradient: 'from-teal-600 via-emerald-600 to-green-600',
+        accentText: 'text-teal-600 dark:text-teal-400',
+        accentBg: 'bg-teal-50 dark:bg-teal-950/50',
+        accentBorder: 'border-teal-200 dark:border-teal-800/60',
+        overview: [
+          'Doubling your landing page conversion rate from 2% to 4% doubles your revenue from the exact same traffic—often the highest-ROI lever in digital marketing. A high-converting page follows a logical persuasion arc: Clear Promise -> Frictionless CTA -> Tangible Benefits -> Specific Proof -> Objection Handling -> Final CTA.',
+          'Keep forms short (ask only what you need now), eliminate distracting header/footer links on dedicated campaign pages, and run structured A/B or sequential experiments.'
+        ],
+        studyNotes: {
+          concept: 'Hypothesis-Driven CRO & Message Match',
+          explanation: 'Effective CRO starts with quantitative funnel data and qualitative user behavior (heatmaps, session recordings, form drop-offs, feedback) to form a clear hypothesis: "If we change [X] because of [insight], then [metric] will improve by [Y] because [reason]."',
+          example: 'Changing a lead form from 9 fields to 4 essential fields and adding an FAQ directly below the CTA button often lowers friction and lifts mobile conversion rates.'
+        },
+        interviewPrep: [
+          {
+            q: 'Walk me through how you run a CRO experiment from start to finish.',
+            a: 'First, identify high-traffic or high-drop-off pages using analytics and behavior tools. Second, diagnose friction and write a clear hypothesis tied to a primary metric. Third, run a clean test with enough sample size, evaluate statistical/practical significance, and document learnings.'
+          },
+          {
+            q: 'What is "message match" on a landing page?',
+            a: 'Message match means the headline, offer, visual context, and CTA on the landing page directly continue the promise made in the ad, email, or search result that brought the visitor there.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Message Match', desc: 'Ad/link promise matches headline & hero visual seamlessly' },
+          { label: 'Friction Reduction', desc: 'Fewer form fields, clear pricing/next steps, fast mobile UX' },
+          { label: 'Specific Proof', desc: 'Named outcomes, numbers, quotes, demos, guarantees' },
+          { label: 'Hypothesis Testing', desc: 'Change one meaningful variable at a time and measure lift' }
+        ],
+        checklist: [
+          { id: 'c10-1', text: 'Audit hero section: is value proposition, visual context, and CTA crystal clear?', tag: 'Above Fold' },
+          { id: 'c10-2', text: 'Trim unnecessary form fields and test reducing friction on primary CTA.', tag: 'Friction' },
+          { id: 'c10-3', text: 'Place concrete social proof and FAQ answers near decision points.', tag: 'Trust' },
+          { id: 'c10-4', text: 'Log 1 CRO hypothesis per week with baseline metric and target lift.', tag: 'Testing' }
+        ],
+        workbookPrompt: {
+          title: 'Page 10 Workbook: Landing Page & CRO Experiment',
+          fields: [
+            { key: 'targetLandingPage', label: 'Target Page URL & Current Conversion Rate (%)', placeholder: 'e.g., /free-audit — currently 2.4% visitor-to-lead conversion' },
+            { key: 'croFrictionPoint', label: 'Biggest Friction or Drop-off Point', placeholder: 'e.g., 8-field form feels heavy on mobile; no example report preview' },
+            { key: 'croTestHypothesis', label: 'Next CRO Test Hypothesis', placeholder: 'e.g., Adding a 30-sec sample audit preview + cutting form to 3 fields will lift CVR to 3.8%' }
+          ]
+        }
+      },
+      {
+        id: 11,
+        pageLabel: 'Page 11',
+        title: 'Email Marketing, Lifecycle & CRM Automation',
+        subtitle: 'Owning the relationship: welcome flows, nurture sequences, cart/lead recovery, and retention',
+        badge: 'Retention & CRM',
+        gradient: 'from-indigo-600 via-blue-500 to-cyan-500',
+        accentText: 'text-indigo-600 dark:text-indigo-400',
+        accentBg: 'bg-indigo-50 dark:bg-indigo-950/50',
+        accentBorder: 'border-indigo-200 dark:border-indigo-800/60',
+        overview: [
+          'Most leads and first-time buyers do not convert on touchpoint #1. Automated lifecycle sequences deliver the right message at the right moment based on behavior—welcoming new subscribers, onboarding new customers, recovering abandoned carts/bookings, and re-engaging dormant contacts.',
+          'Maintain list hygiene (double opt-in or engagement pruning, clear unsubscribe, SPF/DKIM/DMARC authentication) so your emails land in the primary inbox, not spam.'
+        ],
+        studyNotes: {
+          concept: 'Behavioral Lifecycle Flows, Segmentation & Deliverability',
+          explanation: 'Lifecycle marketing maps messages to user stage and behavior rather than blasting identical emails to everyone. Authentication protocols (SPF, DKIM, DMARC) plus sending relevant content to engaged subscribers protect inbox placement.',
+          example: 'A 3-step cart/checkout abandonment sequence might send a helpful reminder after 1 hour, answer common objections/shipping/guarantee FAQs at 24 hours, and share customer proof at 48 hours.'
+        },
+        interviewPrep: [
+          {
+            q: 'Which automated email flows should a business set up first?',
+            a: 'Start with a Welcome/Onboarding series for new subscribers or users to set expectations and deliver early value, followed by an abandoned cart/checkout or lead follow-up sequence, and a post-purchase or win-back flow.'
+          },
+          {
+            q: 'How do you maintain healthy email deliverability over time?',
+            a: 'Configure SPF, DKIM, and DMARC properly, avoid spammy/deceptive subject lines, make unsubscribing easy, segment by engagement, and periodically suppress long-unengaged inactive addresses.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Welcome Sequence', desc: 'Deliver lead magnet, set expectations, build trust, introduce offer' },
+          { label: 'Behavioral Triggers', desc: 'Cart/checkout abandonment, trial/onboarding milestones, re-engagement' },
+          { label: 'Segmentation & Tags', desc: 'Group by interest, stage, product, or engagement level' },
+          { label: 'Deliverability Health', desc: 'Authenticated sending domain + clean inactive list hygiene' }
+        ],
+        checklist: [
+          { id: 'c11-1', text: 'Configure SPF, DKIM, and DMARC records for your sending domain.', tag: 'Deliverability' },
+          { id: 'c11-2', text: 'Build a 3–5 email Welcome / Onboarding automation flow.', tag: 'Automation' },
+          { id: 'c11-3', text: 'Set up abandoned cart / inquiry follow-up / win-back trigger flow.', tag: 'Lifecycle' },
+          { id: 'c11-4', text: 'Send a consistent weekly/bi-weekly broadcast newsletter with real value.', tag: 'Nurture' }
+        ],
+        workbookPrompt: {
+          title: 'Page 11 Workbook: Email & Lifecycle Automation Map',
+          fields: [
+            { key: 'espTool', label: 'Email / CRM Platform & Lead Magnet', placeholder: 'e.g., ConvertKit / HubSpot / Klaviyo + "7-Day Launch Checklist"' },
+            { key: 'coreFlows', label: 'Core Automated Flows to Launch First', placeholder: 'e.g., 1) 4-part Welcome Flow 2) Abandoned Cart/Booking 3) Post-Purchase Onboarding' },
+            { key: 'newsletterCadence', label: 'Broadcast Newsletter Cadence & Theme', placeholder: 'e.g., Every Thursday — 1 actionable case study + 2 quick tips' }
+          ]
+        }
+      },
+      {
+        id: 12,
+        pageLabel: 'Page 12',
+        title: 'Analytics, Attribution & KPI Scorecards',
+        subtitle: 'Tracking what actually moves revenue instead of drowning in vanity metrics',
+        badge: 'Analytics',
+        gradient: 'from-purple-600 via-violet-600 to-indigo-600',
+        accentText: 'text-purple-600 dark:text-purple-400',
+        accentBg: 'bg-purple-50 dark:bg-purple-950/50',
+        accentBorder: 'border-purple-200 dark:border-purple-800/60',
+        overview: [
+          'Views and likes feel good, but sustainable growth depends on pipeline, qualified leads, customer acquisition cost (CAC), payback period, customer lifetime value (LTV), and net revenue.',
+          'Standardize UTM tags on every campaign link, connect analytics to conversion events, and review a concise weekly scorecard so decisions stay objective and calm.'
+        ],
+        studyNotes: {
+          concept: 'UTM Taxonomy, Funnel Events & Attribution Limits',
+          explanation: 'No single attribution model tells the whole story because buyers often see a social post, search later, read a comparison, and convert via email or direct visit. Consistent UTMs, event tracking, CRM/checkout data, and self-reported attribution together give a practical view.',
+          example: 'Using consistent lowercase UTM tags like utm_source=linkedin&utm_medium=organic&utm_campaign=q1_launch prevents messy split rows like "LinkedIn," "linkedin.com," and "LI" in reports.'
+        },
+        interviewPrep: [
+          {
+            q: 'What are UTM parameters and why is naming consistency important?',
+            a: 'UTM parameters (source, medium, campaign, content, term) are URL query tags that help analytics identify where traffic originates. Consistent casing and naming rules prevent fragmented reporting and make channel comparisons reliable.'
+          },
+          {
+            q: 'How do you handle attribution blind spots when users switch devices or browsers?',
+            a: 'I combine web analytics and campaign UTMs with CRM/checkout source tracking, cohort/blended efficiency checks, and simple "How did you hear about us?" fields rather than relying blindly on a single click model.'
+          }
+        ],
+        keyPillars: [
+          { label: 'UTM Discipline', desc: 'Consistent utm_source, utm_medium, utm_campaign naming' },
+          { label: 'North Star & Funnel KPIs', desc: 'Impressions -> Clicks -> Leads/Carts -> Customers -> LTV' },
+          { label: 'Multi-Touch Reality', desc: 'Understand assist touchpoints alongside last-click/CRM source' },
+          { label: 'Weekly Review Ritual', desc: '30-minute weekly scorecard review to spot wins & leaks early' }
+        ],
+        checklist: [
+          { id: 'c12-1', text: 'Install web analytics (e.g., GA4) and verify key conversion events are recorded.', tag: 'Setup' },
+          { id: 'c12-2', text: 'Create a standardized UTM naming convention sheet for all links/ads.', tag: 'Attribution' },
+          { id: 'c12-3', text: 'Ask "How did you hear about us?" on forms/onboarding to cross-check tracking.', tag: 'Qualitative' },
+          { id: 'c12-4', text: 'Set up a 1-page weekly KPI scorecard tracking traffic, leads/sales, CAC, and LTV.', tag: 'Scorecard' }
+        ],
+        workbookPrompt: {
+          title: 'Page 12 Workbook: Weekly KPI Scorecard Targets',
+          fields: [
+            { key: 'utmStandard', label: 'UTM Naming Standard', placeholder: 'e.g., utm_source=linkedin&utm_medium=organic_post&utm_campaign=q1_launch' },
+            { key: 'weeklyLeadTarget', label: 'Weekly Lead / Checkout Target', placeholder: 'e.g., 30 leads/week or 20 orders/week' },
+            { key: 'northStarKpi', label: 'Primary North Star Metric', placeholder: 'e.g., Qualified Revenue / Net New Customers per Month' }
+          ]
+        }
+      },
+      {
+        id: 13,
+        pageLabel: 'Page 13',
+        title: 'Partnerships, Affiliates, PR & Creators',
+        subtitle: 'Borrowing trusted distribution channels through win-win collaborations',
+        badge: 'Partnerships',
+        gradient: 'from-amber-500 via-pink-500 to-purple-600',
+        accentText: 'text-amber-600 dark:text-amber-400',
+        accentBg: 'bg-amber-50 dark:bg-amber-950/50',
+        accentBorder: 'border-amber-200 dark:border-amber-800/60',
+        overview: [
+          'Instead of building every audience from scratch, partner with complementary creators, newsletters, podcasts, micro-influencers, and non-competing businesses that already serve your ideal customer.',
+          'Lead with value and clear mutual upside: co-hosted trainings, guest articles, affiliate/referral commissions, or custom value bundles for their audience.'
+        ],
+        studyNotes: {
+          concept: 'Borrowed Trust & Performance-Aligned Partnerships',
+          explanation: 'Recommendations from a trusted creator, newsletter, or peer carry built-in credibility that cold ads often lack. Clear tracking links/codes, transparent terms, and ready-to-use partner assets make collaboration easy for both sides.',
+          example: 'Partnering with a niche newsletter to sponsor a dedicated edition with a custom reader discount or bonus template often converts better than generic broad reach.'
+        },
+        interviewPrep: [
+          {
+            q: 'How do you evaluate whether a creator or partnership opportunity is worth pursuing?',
+            a: 'I look at audience overlap with our ICP, genuine engagement quality rather than follower count alone, brand/tone alignment, historical responsiveness or sponsorship fit, and clear tracking plus deal economics.'
+          },
+          {
+            q: 'What makes a cold partnership outreach message stand out?',
+            a: 'Showing specific familiarity with their audience/content, proposing a concrete mutual-value idea rather than asking for a favor out of nowhere, and keeping the next step low-friction.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Complementary Fit', desc: 'Same audience, non-competing offer, aligned values' },
+          { label: 'Win-Win Structure', desc: 'Revenue share, affiliate commission, co-marketing, or reciprocal reach' },
+          { label: 'Frictionless Assets', desc: 'Give partners swipe copy, tracking links, and ready graphics' },
+          { label: 'Relationship First', desc: 'Warm outreach after genuinely engaging with their work' }
+        ],
+        checklist: [
+          { id: 'c13-1', text: 'List 20 creators, newsletters, podcasts, or complementary brands serving your ICP.', tag: 'Prospecting' },
+          { id: 'c13-2', text: 'Craft a concise, personalized outreach pitch with a clear win-win benefit.', tag: 'Outreach' },
+          { id: 'c13-3', text: 'Set up affiliate/referral links or promo codes to track partner conversions.', tag: 'Tracking' },
+          { id: 'c13-4', text: 'Prepare a partner media kit (swipe copy, banners, talking points, offer details).', tag: 'Enablement' }
+        ],
+        workbookPrompt: {
+          title: 'Page 13 Workbook: Partnership & Creator Outreach Plan',
+          fields: [
+            { key: 'partnerProfiles', label: 'Target Partner / Creator Profiles', placeholder: 'e.g., Niche productivity newsletters (5k–50k subs) & B2B consultants' },
+            { key: 'partnerIncentive', label: 'Win-Win Deal / Commission Structure', placeholder: 'e.g., 20% recurring affiliate share or exclusive co-branded perk for members' },
+            { key: 'outreachGoal', label: 'Weekly Outreach Target', placeholder: 'e.g., 10 personalized pitches/week + 2 co-marketing tests/month' }
+          ]
+        }
+      },
+      {
+        id: 14,
+        pageLabel: 'Page 14',
+        title: 'AI Workflows & Marketing Automation',
+        subtitle: 'Accelerating research, drafting, ideation, and ops while keeping human judgment in charge',
+        badge: 'AI & Systems',
+        gradient: 'from-cyan-600 via-sky-500 to-indigo-600',
+        accentText: 'text-cyan-600 dark:text-cyan-400',
+        accentBg: 'bg-cyan-50 dark:bg-cyan-950/50',
+        accentBorder: 'border-cyan-200 dark:border-cyan-800/60',
+        overview: [
+          'AI is a force multiplier for brainstorming angles, summarizing research, structuring outlines, building spreadsheets/formulas, and automating repetitive handoffs—but generic unedited AI copy blends into background noise.',
+          'Use structured prompts with rich context (ICP, constraints, examples, tone rules), verify facts/numbers manually, and automate routine lead routing, CRM updates, and alerts.'
+        ],
+        studyNotes: {
+          concept: 'Prompt Context Engineering & Human-in-the-Loop QA',
+          explanation: 'AI outputs improve dramatically when given role context, audience details, specific constraints, examples of desired style, and clear formatting. Human review remains essential to verify accuracy, originality, brand voice, and compliance.',
+          example: 'Using AI to cluster 100 customer survey responses into themes and draft 10 headline angles, then manually refining the best 3 with real customer proof.'
+        },
+        interviewPrep: [
+          {
+            q: 'How do you use AI in digital marketing without producing generic or inaccurate content?',
+            a: 'I use AI for ideation, research synthesis, outlining, variations, and workflow automation while supplying rich brand/ICP context, checking all facts and numbers manually, and editing for authentic voice and real examples.'
+          },
+          {
+            q: 'Where does marketing automation create the highest operational leverage?',
+            a: 'Lead capture-to-CRM routing, behavioral email/lifecycle triggers, instant internal notifications on high-intent actions, and recurring reporting/data hygiene.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Context-Rich Prompting', desc: 'Provide audience, goal, constraints, examples, and format rules' },
+          { label: 'Human-in-the-Loop', desc: 'Fact-check claims, inject real stories, polish voice & nuance' },
+          { label: 'Workflow Automation', desc: 'Auto-route leads, tag subscribers, trigger tasks & notifications' },
+          { label: 'Prompt & SOP Library', desc: 'Save repeatable prompts and SOPs so quality stays consistent' }
+        ],
+        checklist: [
+          { id: 'c14-1', text: 'Build a reusable "Brand & ICP Context Block" to paste into AI workflows.', tag: 'Prompting' },
+          { id: 'c14-2', text: 'Automate at least 2 repetitive tasks (e.g., form-to-CRM, lead alert, sheet log).', tag: 'Automation' },
+          { id: 'c14-3', text: 'Enforce a human review checklist for accuracy, originality, and brand tone.', tag: 'Quality' },
+          { id: 'c14-4', text: 'Document top-performing prompts and SOPs in your team playbook.', tag: 'Playbook' }
+        ],
+        workbookPrompt: {
+          title: 'Page 14 Workbook: AI & Automation Stack',
+          fields: [
+            { key: 'aiUseCases', label: 'Top 3 AI Tasks in My Weekly Workflow', placeholder: 'e.g., 1) Hook & angle ideation 2) Article outlines 3) Ad copy variations' },
+            { key: 'automationWorkflow', label: 'First Automation to Build', placeholder: 'e.g., New lead form -> enrich/tag in CRM -> notify Slack/email -> send welcome flow' },
+            { key: 'humanGuardrail', label: 'Human Quality Guardrail', placeholder: 'e.g., Never publish raw AI drafts; always add real data, examples & final edit' }
+          ]
+        }
+      },
+      {
+        id: 15,
+        pageLabel: 'Page 15',
+        title: 'Unit Economics, CAC, LTV & Budget Scaling',
+        subtitle: 'Scaling spend profitably without breaking cash flow or margin health',
+        badge: 'Unit Economics',
+        gradient: 'from-emerald-600 via-teal-500 to-blue-600',
+        accentText: 'text-emerald-600 dark:text-emerald-400',
+        accentBg: 'bg-emerald-50 dark:bg-emerald-950/50',
+        accentBorder: 'border-emerald-200 dark:border-emerald-800/60',
+        overview: [
+          'Scaling unprofitable channels faster only multiplies losses. Healthy growth balances Customer Acquisition Cost (CAC), Gross Margin, Customer Lifetime Value (LTV), and CAC Payback Period.',
+          'Increase budgets gradually (often 15%–25% increments on proven winners), watch marginal CPA/ROAS as reach expands, and increase LTV via retention, upsells, cross-sells, and repeat purchases.'
+        ],
+        studyNotes: {
+          concept: 'CAC, LTV, Gross Margin & Payback Period',
+          explanation: 'Revenue alone can mask unprofitable growth if gross margin is thin or CAC exceeds gross profit. Comparing LTV to CAC and tracking how quickly gross profit pays back acquisition cost keeps scaling grounded in financial reality.',
+          example: 'If an order is $100 with a 60% gross margin ($60 gross profit), spending $80 to acquire that single order loses $20 on the first purchase unless repeat orders or retention recover it quickly.'
+        },
+        interviewPrep: [
+          {
+            q: 'Why can a high ROAS campaign still lose money for a business?',
+            a: 'ROAS measures ad revenue divided by ad spend—it ignores product cost/COGS, payment/platform fees, discounts, refunds, overhead, and differences between high-margin and low-margin items.'
+          },
+          {
+            q: 'How do you scale a winning paid campaign safely?',
+            a: 'Increase budgets incrementally (such as 15%–25% steps) rather than huge sudden jumps, monitor marginal CPA/ROAS and frequency, keep fresh creatives in rotation, and enforce clear stop-loss thresholds.'
+          }
+        ],
+        keyPillars: [
+          { label: 'LTV : CAC Ratio', desc: 'Aim for healthy LTV well above CAC with strong gross margins' },
+          { label: 'Payback Period', desc: 'How fast gross profit from a customer recovers acquisition cost' },
+          { label: 'Controlled Scaling', desc: 'Scale winning channels/creatives step-by-step while guarding CPA' },
+          { label: 'Margin & Cash Guardrails', desc: 'Account for COGS, fees, refunds, and cash collection timing' }
+        ],
+        checklist: [
+          { id: 'c15-1', text: 'Calculate current/target Average Order Value (AOV) or contract value & gross margin.', tag: 'Margins' },
+          { id: 'c15-2', text: 'Define your maximum allowable CAC based on margin and payback window.', tag: 'Guardrails' },
+          { id: 'c15-3', text: 'Identify 1–2 ways to lift LTV (upsell, bundle, repeat order, or retention flow).', tag: 'LTV' },
+          { id: 'c15-4', text: 'Set step-up scaling rules and automatic pause thresholds for underperformers.', tag: 'Scaling' }
+        ],
+        workbookPrompt: {
+          title: 'Page 15 Workbook: Unit Economics & Scaling Rules',
+          fields: [
+            { key: 'aovGrossMargin', label: 'Avg Order / Deal Value & Gross Margin (%)', placeholder: 'e.g., $120 AOV at 70% gross margin ($84 gross profit per order)' },
+            { key: 'maxCac', label: 'Target Max CAC & Payback Goal', placeholder: 'e.g., Max $45 CAC; payback within 30 days' },
+            { key: 'ltvLever', label: 'Primary LTV Expansion Lever', placeholder: 'e.g., Post-purchase add-on + replenishment email flow at day 25' }
+          ]
+        }
+      },
+      {
+        id: 16,
+        pageLabel: 'Page 16',
+        title: '30-60-90 Day Execution Sprint Playbook',
+        subtitle: 'A practical day-by-day rollout schedule so you move from planning to shipping',
+        badge: 'Execution Plan',
+        gradient: 'from-orange-500 via-amber-500 to-yellow-500',
+        accentText: 'text-orange-600 dark:text-orange-400',
+        accentBg: 'bg-orange-50 dark:bg-orange-950/50',
+        accentBorder: 'border-orange-200 dark:border-orange-800/60',
+        overview: [
+          'Execution beats perfection. Use a 30-60-90 day sprint rhythm: Days 1–30 focus on research, offer clarity, core setup, and initial assets; Days 31–60 focus on consistent publishing/traffic testing, lead capture, and follow-up; Days 61–90 focus on doubling down on top converters, CRO, and partnerships.',
+          'Hold a weekly Friday retro: What worked? What flopped? What 1–2 experiments run next week?'
+        ],
+        studyNotes: {
+          concept: 'Iterative Sprint Cadence & Weekly Experimentation',
+          explanation: 'Breaking a 90-day roadmap into three distinct phases prevents premature scaling before foundations are ready and avoids endless planning without shipping. Weekly retrospectives turn campaign results into structured next tests.',
+          example: 'Days 1–30: launch offer + landing page + tracking; Days 31–60: test organic/paid channels + email nurture; Days 61–90: optimize top funnel step + scale winning ads/content.'
+        },
+        interviewPrep: [
+          {
+            q: 'How would you structure your first 30, 60, and 90 days in a new marketing role?',
+            a: 'Days 1–30: audit current performance, ICP, messaging, and tracking/funnel setup while shipping quick wins. Days 31–60: run structured channel/creative/CRO tests and build lifecycle follow-up. Days 61–90: double down on profitable winners, refine reporting, and scale repeatable playbooks.'
+          },
+          {
+            q: 'How do you decide what to stop doing during a sprint?',
+            a: 'Compare effort and spend against conversion quality, CAC/CPA, and strategic fit. Cut channels or tactics that show weak intent or poor ROI after a fair test window so time and budget focus on higher-leverage bets.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Days 1–30 (Foundation)', desc: 'ICP, offer, core site/landing page, tracking, first batch of content' },
+          { label: 'Days 31–60 (Traction)', desc: 'Consistent distribution, initial traffic tests, email capture & nurture' },
+          { label: 'Days 61–90 (Optimization)', desc: 'Cut losers, scale top angles/keywords, run CRO & partner tests' },
+          { label: 'Weekly Retro Loop', desc: 'Review data, ship improvements, keep momentum compounding' }
+        ],
+        checklist: [
+          { id: 'c16-1', text: 'Days 1–30: Complete research, positioning, offer, core hub, and analytics setup.', tag: 'Days 1–30' },
+          { id: 'c16-2', text: 'Days 31–60: Publish consistently, launch initial acquisition & email nurture flows.', tag: 'Days 31–60' },
+          { id: 'c16-3', text: 'Days 61–90: Double down on highest-converting channels, creatives & CRO tests.', tag: 'Days 61–90' },
+          { id: 'c16-4', text: 'Schedule a recurring weekly 30-minute marketing review & planning block.', tag: 'Ritual' }
+        ],
+        workbookPrompt: {
+          title: 'Page 16 Workbook: My Personal 30-60-90 Sprint Commitments',
+          fields: [
+            { key: 'days30Commitment', label: 'Days 1–30 Core Deliverable', placeholder: 'e.g., Launch main landing page + lead magnet + 8 core posts + GA4/UTMs' },
+            { key: 'days60Commitment', label: 'Days 31–60 Core Deliverable', placeholder: 'e.g., Publish weekly + run initial ad/outreach test + launch 4-part email flow' },
+            { key: 'days90Commitment', label: 'Days 61–90 Core Deliverable', placeholder: 'e.g., Scale top winning channel/creative + ship 2 CRO tests + 3 partner collabs' }
+          ]
+        }
+      },
+      {
+        id: 17,
+        pageLabel: 'Page 17',
+        title: 'Interactive Workbook Lab: Funnel & ROAS Calculator',
+        subtitle: 'Model traffic, conversion rates, CAC, ROAS, and revenue targets live',
+        badge: 'Workbook Lab',
+        gradient: 'from-violet-600 via-indigo-600 to-blue-600',
+        accentText: 'text-violet-600 dark:text-violet-400',
+        accentBg: 'bg-violet-50 dark:bg-violet-950/50',
+        accentBorder: 'border-violet-200 dark:border-violet-800/60',
+        overview: [
+          'Use the interactive calculator embedded right inside this page to test how small improvements in traffic, landing page conversion rate, close/checkout rate, or average order value affect total sales, blended/paid CAC, and ROAS.',
+          'Adjust the sliders or numeric inputs below—all calculations update instantaneously and save with your workbook.'
+        ],
+        studyNotes: {
+          concept: 'Funnel Math & Sensitivity Analysis',
+          explanation: 'Marketing outcomes are multiplicative: Traffic x Landing CVR x Close/Purchase Rate x AOV = Revenue. Improving a weak conversion step often yields much higher return than simply buying more top-of-funnel clicks.',
+          example: 'With 5,000 visitors, 3% landing CVR (150 leads), and 15% close rate (22.5 customers) at $120 AOV, revenue is $2,700; lifting landing CVR to 4% adds 7.5 customers ($900 more revenue) at the same traffic.'
+        },
+        interviewPrep: [
+          {
+            q: 'If a funnel has 10,000 visitors, a 2% lead conversion rate, and a 10% close rate at $200 deal value, what is the revenue?',
+            a: '10,000 visitors x 2% = 200 leads. 200 leads x 10% = 20 customers. 20 customers x $200 = $4,000 in revenue.'
+          },
+          {
+            q: 'When should you focus on increasing traffic versus improving conversion rate first?',
+            a: 'If your landing page or offer converts poorly, traffic has high leakage—fixing conversion or offer clarity first makes every future click more valuable. Once conversion is healthy and validated, scaling qualified traffic compounds faster.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Traffic x CVR', desc: 'Visitors multiplied by landing page conversion rate = Leads/Checkouts' },
+          { label: 'Close / Purchase Rate', desc: 'Leads/Checkouts multiplied by close/purchase rate = New Customers' },
+          { label: 'Revenue & Gross Profit', desc: 'Customers x AOV = Revenue; Revenue x Gross Margin % = Gross Profit' },
+          { label: 'CAC & ROAS', desc: 'Ad Spend / Customers = CAC; Revenue / Ad Spend = ROAS' }
+        ],
+        checklist: [
+          { id: 'c17-1', text: 'Model a conservative baseline scenario using realistic starter conversion rates.', tag: 'Baseline' },
+          { id: 'c17-2', text: 'Model a target scenario showing what happens when CRO lifts conversion by 30–50%.', tag: 'Target' },
+          { id: 'c17-3', text: 'Verify whether projected CAC stays comfortably below gross profit per customer.', tag: 'Viability' }
+        ],
+        isCalculatorPage: true
+      },
+      {
+        id: 18,
+        pageLabel: 'Page 18',
+        title: 'Master Workbook Export & Complete Checklist Audit',
+        subtitle: 'Review your overall readiness score, inspect all workbook entries, and export your plan',
+        badge: 'Master Summary',
+        gradient: 'from-pink-600 via-rose-600 to-amber-500',
+        accentText: 'text-pink-600 dark:text-pink-400',
+        accentBg: 'bg-pink-50 dark:bg-pink-950/50',
+        accentBorder: 'border-pink-200 dark:border-pink-800/60',
+        overview: [
+          'You have reached Page 18—the culmination of the Digital Marketing Master Blueprint & Workbook. Use this final page to audit your overall checklist completion across all modules, review every workbook answer you entered, copy a clean summary to your clipboard, or print/save as PDF.',
+          'Remember: marketing mastery is built through weekly iteration. Revisit your workbook monthly as your data, audience insights, and budget evolve.'
+        ],
+        studyNotes: {
+          concept: 'Turning Study Notes into Interview & Execution Stories',
+          explanation: 'In interviews and real projects, clear structure wins: state the situation/goal, explain your hypothesis or strategy, share what you executed and measured, and highlight what you learned or iterated next.',
+          example: 'Use your completed workbook fields across Pages 1–16 as ready-made talking points for how you research audiences, structure campaigns, track metrics, and optimize conversions.'
+        },
+        interviewPrep: [
+          {
+            q: 'How do you structure a strong answer when asked about a past marketing campaign or project?',
+            a: 'Use a clear arc: Context & Goal -> Audience/Offer & Channel Strategy -> Execution & Tracking -> Results & Key Learnings -> What you would test or improve next.'
+          },
+          {
+            q: 'What habits keep a marketer sharp in a fast-changing digital landscape?',
+            a: 'Staying anchored to timeless fundamentals (buyer psychology, offer clarity, conversion math, unit economics), testing hypotheses continuously, reading platform updates and primary data, and reviewing real customer feedback regularly.'
+          }
+        ],
+        keyPillars: [
+          { label: 'Complete Coverage', desc: '18 structured pages from scratch & research to scaling & math' },
+          { label: 'Persistent Workbook', desc: 'All checkboxes, notes, and calculator inputs saved locally' },
+          { label: 'Portable Output', desc: 'Copy formatted summary or print clean pages anytime' },
+          { label: 'Continuous Loop', desc: 'Audit -> Hypothesize -> Execute -> Measure -> Repeat' }
+        ],
+        checklist: [
+          { id: 'c18-1', text: 'Review all unchecked items across Pages 1–16 and pick your top 3 next actions.', tag: 'Audit' },
+          { id: 'c18-2', text: 'Copy or export your completed workbook summary to share with a co-founder or team.', tag: 'Share' },
+          { id: 'c18-3', text: 'Schedule your first 30-day review checkpoint on your calendar.', tag: 'Follow-Up' }
+        ],
+        isSummaryPage: true
+      }
+    ];
+
+    // Default application state
+    const DEFAULT_STATE = {
+      activeChapterId: 1,
+      darkMode: false,
+      searchQuery: '',
+      checkedIds: {},
+      workbook: {},
+      calculator: {
+        monthlyVisitors: 5000,
+        landingCvrPct: 3.0,
+        closeRatePct: 15.0,
+        avgOrderValue: 120,
+        grossMarginPct: 70,
+        monthlyAdSpend: 1500
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          return { ...DEFAULT_STATE, darkMode: prefersDark };
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          ...DEFAULT_STATE,
+          ...parsed,
+          checkedIds: parsed.checkedIds || {},
+          workbook: parsed.workbook || {},
+          calculator: { ...DEFAULT_STATE.calculator, ...(parsed.calculator || {}) }
+        };
+      } catch (err) {
+        console.error('Error loading state:', err);
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Error saving state:', err);
+      }
+    }
+
+    function applyThemeClass() {
+      const root = document.documentElement;
+      if (state.darkMode) {
+        root.classList.add('dark');
+      } else {
+        root.classList.remove('dark');
+      }
+    }
+
+    function showToast(message, tone = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const palette = {
+        success: 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-slate-700 dark:border-slate-200',
+        info: 'bg-indigo-600 text-white border-indigo-500',
+        warn: 'bg-amber-600 text-white border-amber-500'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-lg border text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${palette[tone] || palette.success}`;
+      toast.innerHTML = `
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>${escapeHtml(message)}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Calculate total checklist stats across all 18 chapters
+    function getChecklistStats() {
+      let total = 0;
+      let completed = 0;
+      const perChapter = {};
+
+      for (const ch of CHAPTERS) {
+        const items = ch.checklist || [];
+        let chDone = 0;
+        for (const item of items) {
+          total += 1;
+          if (state.checkedIds[item.id]) {
+            completed += 1;
+            chDone += 1;
+          }
+        }
+        perChapter[ch.id] = {
+          done: chDone,
+          total: items.length,
+          pct: items.length ? Math.round((chDone / items.length) * 100) : 100
+        };
+      }
+
+      return {
+        total,
+        completed,
+        pct: total ? Math.round((completed / total) * 100) : 0,
+        perChapter
+      };
+    }
+
+    // Calculate Funnel & ROAS metrics for Page 17
+    function computeFunnelMetrics(calc) {
+      const visitors = Math.max(0, Number(calc.monthlyVisitors) || 0);
+      const cvr = Math.max(0, Number(calc.landingCvrPct) || 0) / 100;
+      const closeRate = Math.max(0, Number(calc.closeRatePct) || 0) / 100;
+      const aov = Math.max(0, Number(calc.avgOrderValue) || 0);
+      const margin = Math.max(0, Math.min(100, Number(calc.grossMarginPct) || 0)) / 100;
+      const adSpend = Math.max(0, Number(calc.monthlyAdSpend) || 0);
+
+      const leads = visitors * cvr;
+      const customers = leads * closeRate;
+      const revenue = customers * aov;
+      const grossProfit = revenue * margin;
+      const cac = customers > 0 ? adSpend / customers : 0;
+      const roas = adSpend > 0 ? revenue / adSpend : 0;
+      const netAfterAds = grossProfit - adSpend;
+
+      return {
+        visitors,
+        leads,
+        customers,
+        revenue,
+        grossProfit,
+        cac,
+        roas,
+        netAfterAds
+      };
+    }
+
+    function formatCurrency(val) {
+      return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD',
+        maximumFractionDigits: val >= 1000 ? 0 : 2
+      }).format(Number.isFinite(val) ? val : 0);
+    }
+
+    function formatNumber(val, decimals = 0) {
+      return new Intl.NumberFormat('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(Number.isFinite(val) ? val : 0);
+    }
+
+    // Build full text summary for copying/exporting workbook
+    function buildWorkbookSummaryText() {
+      const stats = getChecklistStats();
+      const m = computeFunnelMetrics(state.calculator);
+      const lines = [
+        '====================================================================',
+        'DIGITAL MARKETING MASTER BLUEPRINT & WORKBOOK (18-PAGE EDITION)',
+        '====================================================================',
+        `Overall Checklist Progress: ${stats.completed}/${stats.total} (${stats.pct}%)`,
+        '',
+        '--- FUNNEL & ROAS MODEL (PAGE 17) ---',
+        `Monthly Visitors: ${formatNumber(m.visitors)}`,
+        `Landing CVR: ${state.calculator.landingCvrPct}% -> Leads/Checkouts: ${formatNumber(m.leads, 1)}`,
+        `Close/Purchase Rate: ${state.calculator.closeRatePct}% -> Customers: ${formatNumber(m.customers, 1)}`,
+        `AOV: ${formatCurrency(state.calculator.avgOrderValue)} | Gross Margin: ${state.calculator.grossMarginPct}%`,
+        `Projected Revenue: ${formatCurrency(m.revenue)} | Gross Profit: ${formatCurrency(m.grossProfit)}`,
+        `Ad Spend: ${formatCurrency(m.monthlyAdSpend)} | Est. CAC: ${formatCurrency(m.cac)} | ROAS: ${m.roas.toFixed(2)}x | Gross Profit - Ad Spend: ${formatCurrency(m.netAfterAds)}`,
+        ''
+      ];
+
+      for (const ch of CHAPTERS) {
+        lines.push(`[${ch.pageLabel}] ${ch.title}`);
+        if (ch.workbookPrompt && ch.workbookPrompt.fields) {
+          for (const f of ch.workbookPrompt.fields) {
+            const val = (state.workbook[f.key] || '').trim() || '(Not filled yet)';
+            lines.push(`  • ${f.label}: ${val}`);
+          }
+        }
+        if (ch.checklist && ch.checklist.length) {
+          const doneCount = ch.checklist.filter((c) => !!state.checkedIds[c.id]).length;
+          lines.push(`  • Checklist: ${doneCount}/${ch.checklist.length} completed`);
+        }
+        lines.push('');
+      }
+
+      return lines.join('\n');
+    }
+
+    function copySummaryToClipboard() {
+      const text = buildWorkbookSummaryText();
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.setAttribute('readonly', '');
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        if (ok) {
+          showToast('Full 18-page workbook summary copied to clipboard!', 'success');
+        } else {
+          showToast('Could not auto-copy. Use Print/Save PDF instead.', 'warn');
+        }
+      } catch (err) {
+        console.error('Copy error:', err);
+        showToast('Copy failed in this browser context.', 'warn');
+      }
+    }
+
+    // Render the entire application cleanly
+    function renderApp() {
+      applyThemeClass();
+      const stats = getChecklistStats();
+      const activeChapter = CHAPTERS.find((c) => c.id === state.activeChapterId) || CHAPTERS[0];
+      const activeIndex = CHAPTERS.findIndex((c) => c.id === activeChapter.id);
+      const prevChapter = activeIndex > 0 ? CHAPTERS[activeIndex - 1] : null;
+      const nextChapter = activeIndex < CHAPTERS.length - 1 ? CHAPTERS[activeIndex + 1] : null;
+
+      const filteredChapters = CHAPTERS.filter((ch) => {
+        const q = (state.searchQuery || '').trim().toLowerCase();
+        if (!q) return true;
+        const hay = [
+          ch.pageLabel,
+          ch.title,
+          ch.subtitle,
+          ch.badge,
+          ...(ch.overview || []),
+          ...(ch.keyPillars || []).map((p) => `${p.label} ${p.desc}`),
+          ...(ch.checklist || []).map((c) => `${c.text} ${c.tag}`)
+        ]
+          .join(' ')
+          .toLowerCase();
+        return hay.includes(q);
+      });
+
+      const appEl = document.getElementById('app');
+      appEl.innerHTML = `
+        <!-- Top Sticky Navigation Bar -->
+        <header class="no-print sticky top-0 z-30 backdrop-blur-xl bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+          <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white font-extrabold flex items-center justify-center shadow-md shrink-0">
+                DM
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">
+                    Digital Marketing Master Blueprint
+                  </h1>
+                  <span class="hidden md:inline-flex items-center px-2 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/60 dark:text-indigo-300">
+                    18 Pages • Workbook
+                  </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400 truncate hidden sm:block">
+                  From scratch to execution, checklists, unit economics &amp; scaling
+                </p>
+              </div>
+            </div>
+
+            <!-- Overall Progress Pill + Action Buttons -->
+            <div class="flex items-center gap-2 sm:gap-3">
+              <div class="hidden lg:flex items-center gap-3 bg-slate-100 dark:bg-slate-800/90 px-3.5 py-1.5 rounded-full border border-slate-200/70 dark:border-slate-700/70">
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Checklist</span>
+                <div class="w-28 h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-indigo-500 transition-all duration-300" style="width: ${stats.pct}%"></div>
+                </div>
+                <span class="text-xs font-bold text-slate-800 dark:text-slate-100">${stats.pct}% (${stats.completed}/${stats.total})</span>
+              </div>
+
+              <button
+                type="button"
+                id="btn-copy-summary"
+                class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white shadow-sm transition flex items-center gap-1.5"
+                title="Copy full workbook summary"
+              >
+                <span>Copy Plan</span>
+              </button>
+
+              <button
+                type="button"
+                id="btn-print-doc"
+                class="hidden sm:inline-flex px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
+                title="Print or save as PDF"
+              >
+                Print / PDF
+              </button>
+
+              <button
+                type="button"
+                id="btn-theme-toggle"
+                class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition"
+                aria-label="Toggle color theme"
+                title="Toggle Light/Dark mode"
+              >
+                ${state.darkMode ? '☀️' : '🌙'}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Workspace Grid -->
+        <div class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Sidebar: 18-Page Directory & Search -->
+          <aside class="no-print lg:col-span-4 xl:col-span-3 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4 lg:sticky lg:top-24">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                18-Page Workbook Index
+              </h2>
+              <span class="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                ${stats.completed}/${stats.total} Done
+              </span>
+            </div>
+
+            <!-- Mobile/Tablet Compact Progress Bar -->
+            <div class="lg:hidden mb-3">
+              <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all duration-300" style="width: ${stats.pct}%"></div>
+              </div>
+            </div>
+
+            <!-- Search Input -->
+            <div class="relative mb-3">
+              <input
+                type="text"
+                id="chapter-search"
+                value="${escapeHtml(state.searchQuery)}"
+                placeholder="Search SEO, ads, CRO, checklist..."
+                class="w-full px-3.5 py-2 text-sm rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+              />
+              ${state.searchQuery ? `
+                <button
+                  type="button"
+                  id="btn-clear-search"
+                  class="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                >
+                  Clear
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Page Selector List -->
+            <nav aria-label="Workbook Pages" class="space-y-1.5 max-h-[58vh] overflow-y-auto pr-1">
+              ${filteredChapters.length === 0 ? `
+                <div class="text-center py-8 px-3 text-sm text-slate-500 dark:text-slate-400">
+                  No matching pages found for "<span class="font-semibold">${escapeHtml(state.searchQuery)}</span>".
+                </div>
+              ` : filteredChapters.map((ch) => {
+                const isActive = ch.id === activeChapter.id;
+                const chStats = stats.perChapter[ch.id] || { done: 0, total: 0, pct: 100 };
+                return `
+                  <button
+                    type="button"
+                    data-chapter-id="${ch.id}"
+                    class="chapter-nav-btn w-full text-left p-2.5 rounded-xl border transition flex items-start justify-between gap-2 ${
+                      isActive
+                        ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white border-transparent shadow-md'
+                        : 'bg-slate-50/70 hover:bg-slate-100 dark:bg-slate-800/40 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border-slate-200/60 dark:border-slate-800'
+                    }"
+                  >
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wide ${isActive ? 'text-indigo-100' : 'text-indigo-600 dark:text-indigo-400'}">
+                          ${escapeHtml(ch.pageLabel)}
+                        </span>
+                        <span class="text-[10px] font-semibold px-1.5 py-0.2 rounded ${
+                          isActive
+                            ? 'bg-white/20 text-white'
+                            : 'bg-slate-200/80 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+                        }">
+                          ${escapeHtml(ch.badge)}
+                        </span>
+                      </div>
+                      <div class="text-xs sm:text-[13px] font-bold leading-snug mt-0.5 truncate">
+                        ${escapeHtml(ch.title)}
+                      </div>
+                    </div>
+                    <span class="text-[11px] font-bold shrink-0 mt-0.5 ${
+                      isActive
+                        ? 'text-white/90'
+                        : chStats.done === chStats.total && chStats.total > 0
+                          ? 'text-emerald-600 dark:text-emerald-400'
+                          : 'text-slate-400 dark:text-slate-500'
+                    }">
+                      ${chStats.done}/${chStats.total}
+                    </span>
+                  </button>
+                `;
+              }).join('')}
+            </nav>
+
+            <!-- Reset Workbook Action -->
+            <div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
+              <span class="text-[11px] text-slate-400">Auto-saved locally</span>
+              <button
+                type="button"
+                id="btn-reset-all"
+                class="text-xs font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 px-2.5 py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 transition"
+              >
+                Reset All Data
+              </button>
+            </div>
+          </aside>
+
+          <!-- Right Main Content: Active "Page" Sheet -->
+          <main class="lg:col-span-8 xl:col-span-9 space-y-6">
+            <!-- Hero Header Card for Current Page -->
+            <section class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-soft">
+              <div class="h-2.5 w-full bg-gradient-to-r ${activeChapter.gradient}"></div>
+              <div class="mesh-banner p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-gradient-to-r ${activeChapter.gradient} text-white shadow-sm">
+                      ${escapeHtml(activeChapter.pageLabel)} of 18
+                    </span>
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/80 dark:bg-slate-800/90 text-slate-700 dark:text-slate-200 border border-slate-200/70 dark:border-slate-700">
+                      ${escapeHtml(activeChapter.badge)}
+                    </span>
+                  </div>
+                  <span class="text-xs font-semibold text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-800/70 px-3 py-1 rounded-full">
+                    Page Progress: ${stats.perChapter[activeChapter.id]?.done || 0}/${stats.perChapter[activeChapter.id]?.total || 0} tasks
+                  </span>
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                  ${escapeHtml(activeChapter.title)}
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 max-w-3xl">
+                  ${escapeHtml(activeChapter.subtitle)}
+                </p>
+              </div>
+
+              <!-- Detailed Strategy & Guidance Body -->
+              <div class="p-6 sm:p-8 pt-2 sm:pt-4 space-y-4">
+                ${(activeChapter.overview || []).map((para) => `
+                  <p class="text-sm sm:text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+                    ${escapeHtml(para)}
+                  </p>
+                `).join('')}
+
+                <!-- 4 Key Pillars Grid -->
+                <div class="pt-3 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                  ${(activeChapter.keyPillars || []).map((pillar) => `
+                    <div class="p-4 rounded-2xl ${activeChapter.accentBg} border ${activeChapter.accentBorder} transition">
+                      <div class="text-xs font-extrabold uppercase tracking-wide ${activeChapter.accentText}">
+                        ${escapeHtml(pillar.label)}
+                      </div>
+                      <p class="mt-1 text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                        ${escapeHtml(pillar.desc)}
+                      </p>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <!-- Studybook Deep-Dive & Practical Example Box -->
+                ${activeChapter.studyNotes ? `
+                  <div class="mt-5 p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        Studybook Deep-Dive • ${escapeHtml(activeChapter.studyNotes.concept)}
+                      </span>
+                      <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                        Concept + Example
+                      </span>
+                    </div>
+                    <p class="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                      ${escapeHtml(activeChapter.studyNotes.explanation)}
+                    </p>
+                    <div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200/70 dark:border-slate-800">
+                      <div class="text-[11px] font-bold uppercase tracking-wide text-emerald-600 dark:text-emerald-400 mb-1">
+                        Practical Example
+                      </div>
+                      <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        ${escapeHtml(activeChapter.studyNotes.example)}
+                      </p>
+                    </div>
+                  </div>
+                ` : ''}
+
+                <!-- Interview Preparation Q&A Cards -->
+                ${activeChapter.interviewPrep && activeChapter.interviewPrep.length ? `
+                  <div class="mt-5 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                        Interview Prep: Common Questions &amp; Strong Answers
+                      </h3>
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300">
+                        ${activeChapter.interviewPrep.length} Q&amp;As
+                      </span>
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                      ${activeChapter.interviewPrep.map((item, idx) => `
+                        <details class="group rounded-2xl bg-amber-50/50 dark:bg-amber-950/15 border border-amber-200/80 dark:border-amber-800/40 p-4 transition">
+                          <summary class="cursor-pointer list-none flex items-start justify-between gap-3 text-xs sm:text-sm font-bold text-slate-900 dark:text-slate-100">
+                            <span>Q${idx + 1}: ${escapeHtml(item.q)}</span>
+                            <span class="text-xs font-extrabold text-amber-700 dark:text-amber-300 shrink-0 group-open:rotate-45 transition-transform">+</span>
+                          </summary>
+                          <p class="mt-2.5 pt-2.5 border-t border-amber-200/70 dark:border-amber-800/40 text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+                            <strong class="text-emerald-700 dark:text-emerald-400">Model Answer:</strong> ${escapeHtml(item.a)}
+                          </p>
+                        </details>
+                      `).join('')}
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+            </section>
+
+            <!-- Interactive Action Checklist Card -->
+            <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-6 sm:p-8">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+                    Actionable Focus Checklist
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                    Check off items as you complete them—your progress updates automatically.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="btn-check-page-all"
+                  class="px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:hover:bg-emerald-900/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition"
+                >
+                  Toggle All on Page
+                </button>
+              </div>
+
+              <div class="space-y-2.5">
+                ${(activeChapter.checklist || []).map((item) => {
+                  const isChecked = !!state.checkedIds[item.id];
+                  return `
+                    <label class="flex items-start gap-3.5 p-3.5 rounded-2xl border cursor-pointer transition select-none ${
+                      isChecked
+                        ? 'bg-emerald-50/60 dark:bg-emerald-950/25 border-emerald-200/80 dark:border-emerald-800/50'
+                        : 'bg-slate-50/70 hover:bg-slate-100/80 dark:bg-slate-800/40 dark:hover:bg-slate-800/70 border-slate-200/70 dark:border-slate-800'
+                    }">
+                      <input
+                        type="checkbox"
+                        data-check-id="${item.id}"
+                        ${isChecked ? 'checked' : ''}
+                        class="checklist-checkbox mt-0.5 w-5 h-5 rounded-md accent-emerald-600 cursor-pointer shrink-0"
+                      />
+                      <div class="flex-1 min-w-0">
+                        <div class="text-sm font-medium leading-snug ${
+                          isChecked
+                            ? 'line-through text-slate-500 dark:text-slate-400'
+                            : 'text-slate-800 dark:text-slate-100'
+                        }">
+                          ${escapeHtml(item.text)}
+                        </div>
+                      </div>
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
+                        ${escapeHtml(item.tag)}
+                      </span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            <!-- Dynamic Page-Specific Section: Workbook Inputs, Funnel Calculator, or Master Summary -->
+            ${renderDynamicModule(activeChapter)}
+
+            <!-- Bottom Page Turn Bar (Prev / Next Page) -->
+            <footer class="no-print flex flex-wrap items-center justify-between gap-3 pt-2 pb-8">
+              <div>
+                ${prevChapter ? `
+                  <button
+                    type="button"
+                    data-chapter-id="${prevChapter.id}"
+                    class="chapter-nav-btn px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 shadow-soft text-sm font-bold text-slate-800 dark:text-slate-100 transition flex items-center gap-2"
+                  >
+                    <span>←</span>
+                    <div class="text-left">
+                      <div class="text-[10px] uppercase tracking-wider text-slate-400">Previous</div>
+                      <div class="truncate max-w-[180px] sm:max-w-[240px]">${escapeHtml(prevChapter.pageLabel)}: ${escapeHtml(prevChapter.title)}</div>
+                    </div>
+                  </button>
+                ` : '<div></div>'}
+              </div>
+
+              <div class="text-xs font-bold text-slate-500 dark:text-slate-400">
+                Page ${activeChapter.id} / ${CHAPTERS.length}
+              </div>
+
+              <div>
+                ${nextChapter ? `
+                  <button
+                    type="button"
+                    data-chapter-id="${nextChapter.id}"
+                    class="chapter-nav-btn px-4 py-3 rounded-2xl bg-gradient-to-r ${nextChapter.gradient} text-white shadow-md hover:opacity-95 transition text-sm font-bold flex items-center gap-2"
+                  >
+                    <div class="text-right">
+                      <div class="text-[10px] uppercase tracking-wider text-white/80">Next Page</div>
+                      <div class="truncate max-w-[180px] sm:max-w-[240px]">${escapeHtml(nextChapter.pageLabel)}: ${escapeHtml(nextChapter.title)}</div>
+                    </div>
+                    <span>→</span>
+                  </button>
+                ` : `
+                  <button
+                    type="button"
+                    id="btn-finish-copy"
+                    class="px-5 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white shadow-md hover:opacity-95 transition text-sm font-bold"
+                  >
+                    Copy Completed Workbook ✓
+                  </button>
+                `}
+              </div>
+            </footer>
+          </main>
+        </div>
+      `;
+
+      attachEventListeners(activeChapter);
+    }
+
+    function renderDynamicModule(chapter) {
+      if (chapter.isCalculatorPage) {
+        const calc = state.calculator;
+        const m = computeFunnelMetrics(calc);
+        return `
+          <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-6 sm:p-8 space-y-6">
+            <div>
+              <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+                Interactive Funnel, CAC &amp; ROAS Workbook Calculator
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                Adjust your monthly traffic, conversion rates, deal/order value, and ad spend to stress-test profitability.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${renderCalcInput('monthlyVisitors', 'Monthly Website / Funnel Visitors', calc.monthlyVisitors, 100, 'visitors')}
+              ${renderCalcInput('landingCvrPct', 'Landing Page Conversion Rate (%)', calc.landingCvrPct, 0.1, '%')}
+              ${renderCalcInput('closeRatePct', 'Lead-to-Customer / Checkout Rate (%)', calc.closeRatePct, 0.5, '%')}
+              ${renderCalcInput('avgOrderValue', 'Average Order / Contract Value ($)', calc.avgOrderValue, 5, '$')}
+              ${renderCalcInput('grossMarginPct', 'Gross Margin (%)', calc.grossMarginPct, 1, '%')}
+              ${renderCalcInput('monthlyAdSpend', 'Monthly Paid Ad Spend ($)', calc.monthlyAdSpend, 50, '$')}
+            </div>
+
+            <!-- Live Output KPI Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
+              <div class="p-4 rounded-2xl bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200/70 dark:border-indigo-800/60">
+                <div class="text-[11px] font-bold uppercase text-indigo-600 dark:text-indigo-400">Leads / Checkouts</div>
+                <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${formatNumber(m.leads, 0)}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800/60">
+                <div class="text-[11px] font-bold uppercase text-emerald-600 dark:text-emerald-400">New Customers</div>
+                <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${formatNumber(m.customers, 1)}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200/70 dark:border-blue-800/60">
+                <div class="text-[11px] font-bold uppercase text-blue-600 dark:text-blue-400">Projected Revenue</div>
+                <div class="mt-1 text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">${formatCurrency(m.revenue)}</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-purple-50 dark:bg-purple-950/50 border border-purple-200/70 dark:border-purple-800/60">
+                <div class="text-[11px] font-bold uppercase text-purple-600 dark:text-purple-400">ROAS / Est. CAC</div>
+                <div class="mt-1 text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                  ${m.roas.toFixed(2)}x <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">(${formatCurrency(m.cac)})</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+              <span class="font-semibold text-slate-700 dark:text-slate-200">
+                Gross Profit: <strong class="text-emerald-600 dark:text-emerald-400">${formatCurrency(m.grossProfit)}</strong>
+              </span>
+              <span class="font-semibold text-slate-700 dark:text-slate-200">
+                Gross Profit minus Ad Spend:
+                <strong class="${m.netAfterAds >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}">
+                  ${formatCurrency(m.netAfterAds)}
+                </strong>
+              </span>
+            </div>
+          </section>
+        `;
+      }
+
+      if (chapter.isSummaryPage) {
+        const stats = getChecklistStats();
+        return `
+          <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+                  Master Workbook Snapshot (All 18 Pages)
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                  Total Progress: ${stats.completed} of ${stats.total} checklist actions completed (${stats.pct}%).
+                </p>
+              </div>
+              <button
+                type="button"
+                id="btn-summary-copy"
+                class="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition"
+              >
+                Copy Full Summary
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${CHAPTERS.filter((c) => c.workbookPrompt && c.workbookPrompt.fields && c.workbookPrompt.fields.length).map((c) => {
+                const chStat = stats.perChapter[c.id] || { done: 0, total: 0 };
+                return `
+                  <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400">
+                        ${escapeHtml(c.pageLabel)} • ${escapeHtml(c.title)}
+                      </span>
+                      <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                        ${chStat.done}/${chStat.total}
+                      </span>
+                    </div>
+                    ${c.workbookPrompt.fields.map((f) => {
+                      const val = (state.workbook[f.key] || '').trim();
+                      return `
+                        <div class="text-xs">
+                          <span class="font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(f.label)}:</span>
+                          <span class="${val ? 'text-slate-800 dark:text-slate-100' : 'italic text-slate-400'}">
+                            ${val ? escapeHtml(val) : 'Not entered yet'}
+                          </span>
+                        </div>
+                      `;
+                    }).join('')}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
+
+      if (!chapter.workbookPrompt) return '';
+
+      return `
+        <section class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-6 sm:p-8 space-y-4">
+          <div>
+            <h3 class="text-lg font-extrabold text-slate-900 dark:text-white">
+              ${escapeHtml(chapter.workbookPrompt.title)}
+            </h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+              Fill in your live notes below—saved automatically in your browser.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            ${(chapter.workbookPrompt.fields || []).map((field) => {
+              const val = state.workbook[field.key] || '';
+              return `
+                <div>
+                  <label for="wb-${field.key}" class="block text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                    ${escapeHtml(field.label)}
+                  </label>
+                  <textarea
+                    id="wb-${field.key}"
+                    data-wb-key="${field.key}"
+                    rows="2"
+                    placeholder="${escapeHtml(field.placeholder)}"
+                    class="workbook-input w-full px-4 py-3 rounded-2xl text-sm bg-slate-50 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition"
+                  >${escapeHtml(val)}</textarea>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCalcInput(key, label, value, step, unitLabel) {
+      return `
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-800">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <label for="calc-${key}" class="text-xs font-bold text-slate-700 dark:text-slate-200">
+              ${escapeHtml(label)}
+            </label>
+            <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(unitLabel)}</span>
+          </div>
+          <input
+            type="number"
+            id="calc-${key}"
+            data-calc-key="${key}"
+            value="${escapeHtml(value)}"
+            step="${step}"
+            min="0"
+            class="calc-input w-full px-3.5 py-2 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+        </div>
+      `;
+    }
+
+    function attachEventListeners(activeChapter) {
+      // Chapter navigation buttons
+      document.querySelectorAll('.chapter-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = Number(btn.getAttribute('data-chapter-id'));
+          if (!Number.isNaN(id)) {
+            state.activeChapterId = id;
+            saveState();
+            renderApp();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Search input
+      const searchInput = document.getElementById('chapter-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          saveState();
+          renderApp();
+          // Restore focus and cursor to end of search box
+          const nextInput = document.getElementById('chapter-search');
+          if (nextInput) {
+            nextInput.focus();
+            const len = nextInput.value.length;
+            nextInput.setSelectionRange(len, len);
+          }
+        });
+      }
+
+      const clearSearchBtn = document.getElementById('btn-clear-search');
+      if (clearSearchBtn) {
+        clearSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          saveState();
+          renderApp();
+        });
+      }
+
+      // Checklist checkboxes
+      document.querySelectorAll('.checklist-checkbox').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-check-id');
+          if (id) {
+            state.checkedIds[id] = e.target.checked;
+            saveState();
+            renderApp();
+          }
+        });
+      });
+
+      // Toggle all checkboxes on current page
+      const togglePageBtn = document.getElementById('btn-check-page-all');
+      if (togglePageBtn && activeChapter && activeChapter.checklist) {
+        togglePageBtn.addEventListener('click', () => {
+          const items = activeChapter.checklist;
+          const allChecked = items.every((it) => !!state.checkedIds[it.id]);
+          for (const it of items) {
+            state.checkedIds[it.id] = !allChecked;
+          }
+          saveState();
+          renderApp();
+          showToast(allChecked ? 'Unchecked all tasks on this page.' : 'Marked all tasks on this page complete!', 'info');
+        });
+      }
+
+      // Workbook textareas
+      document.querySelectorAll('.workbook-input').forEach((ta) => {
+        ta.addEventListener('input', (e) => {
+          const key = e.target.getAttribute('data-wb-key');
+          if (key) {
+            state.workbook[key] = e.target.value;
+            saveState();
+          }
+        });
+      });
+
+      // Calculator inputs
+      document.querySelectorAll('.calc-input').forEach((inp) => {
+        inp.addEventListener('input', (e) => {
+          const key = e.target.getAttribute('data-calc-key');
+          if (key) {
+            const parsed = parseFloat(e.target.value);
+            state.calculator[key] = Number.isNaN(parsed) ? 0 : parsed;
+            saveState();
+            renderApp();
+            const restored = document.getElementById(`calc-${key}`);
+            if (restored) {
+              restored.focus();
+            }
+          }
+        });
+      });
+
+      // Theme toggle
+      const themeBtn = document.getElementById('btn-theme-toggle');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', () => {
+          state.darkMode = !state.darkMode;
+          saveState();
+          renderApp();
+        });
+      }
+
+      // Copy summary buttons
+      ['btn-copy-summary', 'btn-summary-copy', 'btn-finish-copy'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.addEventListener('click', copySummaryToClipboard);
+        }
+      });
+
+      // Print button
+      const printBtn = document.getElementById('btn-print-doc');
+      if (printBtn) {
+        printBtn.addEventListener('click', () => {
+          window.print();
+        });
+      }
+
+      // Reset all data button
+      const resetBtn = document.getElementById('btn-reset-all');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          state = {
+            ...DEFAULT_STATE,
+            darkMode: state.darkMode,
+            checkedIds: {},
+            workbook: {},
+            calculator: { ...DEFAULT_STATE.calculator }
+          };
+          saveState();
+          renderApp();
+          showToast('Workbook reset to default starter state.', 'warn');
+        });
+      }
+    }
+
+    // Initialize app on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderApp();
+    });
+  </script>
+</body>
+</html>
